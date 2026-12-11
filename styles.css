@@ -1,0 +1,192 @@
+*{
+    padding: 0;
+    margin: 0;
+}
+
+body{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(to right,rgb(0, 0, 0), #337681);
+    font-family: "Poppins", sans-serif;
+}
+
+#app {
+  background-color: rgba(255, 255, 255, 0.1); /* subtle glass effect */
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 2rem;
+  width: 25%;
+  text-align: center;
+  height: auto;
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+}
+
+#input-section {
+  margin-bottom: 2rem;
+  margin-top: 2rem;
+}
+
+#new-task {
+  flex: 1;
+  border: none;
+  outline: none;
+  border-radius: 5px;
+  padding: 1rem;
+  width: 15vw;
+  color: #2c3e50;
+  font-size: 1rem;
+}
+
+#add-task {
+  border: none;
+  outline: none;
+  padding: 1rem;
+  margin-top: 1rem;
+  width: 5rem;
+  font-weight: bolder;
+  border-radius: 5px;
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+  background-color: #27ae60;
+  color: white;
+  /* background: rgba(255, 255, 255, 0.2); */
+}
+
+#add-task::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: skewX(-20deg);
+}
+#add-task:hover::before {
+  animation: slideGlow 0.6s ease-in-out forwards;
+}
+
+#task-list {
+  list-style: none;
+}
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2rem;
+  margin-left: 2rem;
+  padding: 10px;
+  font-weight: bolder;
+  border-bottom: 1px solid #ddd;
+  cursor: move;
+  font-size: 1rem;
+}
+.delete-btn {
+  border: none;
+  outline: none;
+  padding: 1rem;
+  background: #dc3545;
+  color: white;
+  width: 5rem;
+  font-weight: bolder;
+  border-radius: 5px;
+  font-size: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+.delete-btn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.2);
+  transform: skewX(-20deg);
+}
+.delete-btn:hover::before {
+  animation: slideGlow 0.6s ease-in-out forwards;
+}
+@keyframes slideGlow {
+  to {
+    left: 100%;
+  }
+}
+
+.completed .task-next {
+  text-decoration: line-through;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+}
+/* Tablet screens (768px and below) */
+@media (max-width: 768px) {
+  #app {
+    width: 80%;
+    padding: 1.5rem;
+  }
+
+  #new-task {
+    width: 60vw;
+    font-size: 0.95rem;
+    padding: 0.8rem;
+    
+  }
+
+  #add-task {
+    width: 6rem;
+    font-size: 0.95rem;
+    padding: 0.8rem;
+    margin-top: 1.5rem;
+
+  }
+
+  .task-item {
+    font-size: 0.95rem;
+    margin-left: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .delete-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
+
+/* Mobile screens (480px and below) */
+@media (max-width: 480px) {
+  #app {
+    width: 80%;
+    padding: 1rem;
+  }
+
+  #new-task {
+    width: 90%;
+    font-size: 1rem;
+    padding: 0.7rem;
+    margin-bottom: 0.5rem;
+  }
+
+  #add-task {
+    width: 90%;
+    font-size: 1rem;
+    margin-top: 1rem;
+    padding: 0.7rem;
+  }
+
+  .task-item {
+    font-size:1.2rem;
+    margin-left: 0;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .delete-btn {
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+}
